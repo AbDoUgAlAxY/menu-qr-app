@@ -1,0 +1,19 @@
+{
+  "menu": {
+    "titre": "Our Menu",
+    "categories": "Categories",
+    "indisponible": "Unavailable",
+    "tous": "All",
+    "aucunPlat": "No items available in this category.",
+    "introuvableTitre": "Menu Not Found",
+    "introuvableDesc": "This restaurant does not exist or its menu is not available yet.",
+    "rechercher": "Search a dish..."
+  },
+  "auth": {
+    "connexion": "Login",
+    "inscription": "Sign up",
+    "email": "Email",
+    "motDePasse": "Password",
+    "nomRestaurant": "Restaurant name"
+  }
+}

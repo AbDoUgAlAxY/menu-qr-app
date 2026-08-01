@@ -1,0 +1,19 @@
+{
+  "menu": {
+    "titre": "قائمتنا",
+    "categories": "الفئات",
+    "indisponible": "غير متوفر",
+    "tous": "الكل",
+    "aucunPlat": "لا توجد أطباق متاحة في هذه الفئة.",
+    "introuvableTitre": "القائمة غير موجودة",
+    "introuvableDesc": "هذا المطعم غير موجود أو أن القائمة غير متوفرة بعد.",
+    "rechercher": "البحث عن طبق..."
+  },
+  "auth": {
+    "connexion": "تسجيل الدخول",
+    "inscription": "إنشاء حساب",
+    "email": "البريد الإلكتروني",
+    "motDePasse": "كلمة المرور",
+    "nomRestaurant": "اسم المطعم"
+  }
+}

@@ -1,0 +1,57 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Restaurant {
+  id           String     @id @default(uuid())
+  nom          String
+  email        String     @unique
+  passwordHash String
+  logoUrl      String?
+  createdAt    DateTime   @default(now())
+  categories   Category[]
+  qrCode       QrCode?
+}
+
+model Category {
+  id           String     @id @default(uuid())
+  restaurantId String
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  nomFr        String
+  nomEn        String?
+  nomAr        String?
+  ordre        Int        @default(0)
+  plats        Plat[]
+  createdAt    DateTime   @default(now())
+}
+
+model Plat {
+  id            String   @id @default(uuid())
+  categoryId    String
+  category      Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  nomFr         String
+  nomEn         String?
+  nomAr         String?
+  descriptionFr String?
+  descriptionEn String?
+  descriptionAr String?
+  prix          Decimal
+  photoUrl      String?
+  disponible    Boolean  @default(true)
+  ordre         Int      @default(0)
+  createdAt     DateTime @default(now())
+}
+
+model QrCode {
+  id           String     @id @default(uuid())
+  restaurantId String     @unique
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  urlCible     String
+  createdAt    DateTime   @default(now())
+}

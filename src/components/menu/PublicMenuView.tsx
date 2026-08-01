@@ -1,0 +1,240 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import LanguageSwitcher from "@/components/menu/LanguageSwitcher";
+import PlatCard from "@/components/menu/PlatCard";
+import { getTranslation } from "@/lib/i18n";
+import type { CategoryPublic, Langue, RestaurantPublic } from "@/types";
+
+interface PublicMenuViewProps {
+  restaurant: RestaurantPublic;
+  categories: CategoryPublic[];
+}
+
+const STORAGE_KEY = "menu_langue";
+
+export default function PublicMenuView({
+  restaurant,
+  categories,
+}: PublicMenuViewProps) {
+  const [langue, setLangue] = useState<Langue>("fr");
+  const [activeCategoryId, setActiveCategoryId] = useState<string | "all">("all");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+    try {
+      const savedLang = localStorage.getItem(STORAGE_KEY) as Langue | null;
+      if (savedLang && (savedLang === "fr" || savedLang === "en" || savedLang === "ar")) {
+        setLangue(savedLang);
+      }
+    } catch {
+      // localStorage error fallback
+    }
+  }, []);
+
+  const handleLanguageChange = (newLang: Langue) => {
+    setLangue(newLang);
+    try {
+      localStorage.setItem(STORAGE_KEY, newLang);
+    } catch {
+      // localStorage error fallback
+    }
+  };
+
+  const getCategoryNom = (cat: CategoryPublic): string => {
+    if (langue === "ar" && cat.nomAr && cat.nomAr.trim() !== "") {
+      return cat.nomAr;
+    }
+    if (langue === "en" && cat.nomEn && cat.nomEn.trim() !== "") {
+      return cat.nomEn;
+    }
+    return cat.nomFr;
+  };
+
+  const filteredCategories = useMemo(() => {
+    return categories.map((cat) => {
+      if (activeCategoryId !== "all" && cat.id !== activeCategoryId) {
+        return { ...cat, plats: [] };
+      }
+
+      if (!searchQuery.trim()) {
+        return cat;
+      }
+
+      const q = searchQuery.toLowerCase();
+      const filteredPlats = cat.plats.filter((p) => {
+        const nom = (p.nomAr || "") + (p.nomEn || "") + (p.nomFr || "");
+        const desc = (p.descriptionAr || "") + (p.descriptionEn || "") + (p.descriptionFr || "");
+        return nom.toLowerCase().includes(q) || desc.toLowerCase().includes(q);
+      });
+
+      return { ...cat, plats: filteredPlats };
+    });
+  }, [categories, activeCategoryId, searchQuery]);
+
+  const totalPlatsCount = useMemo(() => {
+    return categories.reduce((acc, cat) => acc + cat.plats.length, 0);
+  }, [categories]);
+
+  const isRtl = langue === "ar";
+
+  return (
+    <div
+      dir={isRtl ? "rtl" : "ltr"}
+      lang={langue}
+      className={`min-h-screen bg-slate-950 text-slate-100 font-sans transition-all ${
+        mounted ? "opacity-100" : "opacity-90"
+      }`}
+    >
+      {/* Header Banner */}
+      <header className="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md shadow-lg">
+        <div className="mx-auto max-w-md px-4 py-4 sm:max-w-xl">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              {restaurant.logoUrl ? (
+                <img
+                  src={restaurant.logoUrl}
+                  alt={restaurant.nom}
+                  className="h-11 w-11 flex-shrink-0 rounded-xl object-cover border border-amber-500/30 shadow-md"
+                />
+              ) : (
+                <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 to-amber-600 text-slate-950 font-black text-lg shadow-md">
+                  {restaurant.nom.charAt(0).toUpperCase()}
+                </div>
+              )}
+              <div className="min-w-0 text-start">
+                <h1 className="text-lg font-black tracking-tight text-white truncate">
+                  {restaurant.nom}
+                </h1>
+                <p className="text-xs text-amber-400 font-medium">
+                  {getTranslation(langue, "menu", "titre")}
+                </p>
+              </div>
+            </div>
+
+            {/* Language Switcher */}
+            <LanguageSwitcher
+              currentLang={langue}
+              onLanguageChange={handleLanguageChange}
+            />
+          </div>
+
+          {/* Search bar */}
+          <div className="mt-3">
+            <div className="relative">
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={getTranslation(langue, "menu", "rechercher")}
+                className="w-full rounded-xl border border-slate-800 bg-slate-900/90 py-2.5 ps-10 pe-4 text-xs sm:text-sm text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500 transition-all shadow-inner"
+              />
+              <div className="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-3 text-slate-500">
+                <svg
+                  className="h-4 w-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          {/* Category Pill Tabs */}
+          {categories.length > 0 ? (
+            <nav
+              aria-label="Navigation par catégorie"
+              className="mt-3 flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar scroll-smooth"
+            >
+              <button
+                type="button"
+                onClick={() => setActiveCategoryId("all")}
+                className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                  activeCategoryId === "all"
+                    ? "bg-amber-500 text-slate-950 shadow-md"
+                    : "bg-slate-900 text-slate-400 hover:bg-slate-800 hover:text-white border border-slate-800"
+                }`}
+              >
+                {getTranslation(langue, "menu", "tous")} ({totalPlatsCount})
+              </button>
+
+              {categories.map((cat) => {
+                const isActive = activeCategoryId === cat.id;
+                const catName = getCategoryNom(cat);
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setActiveCategoryId(cat.id)}
+                    className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                      isActive
+                        ? "bg-amber-500 text-slate-950 shadow-md"
+                        : "bg-slate-900 text-slate-400 hover:bg-slate-800 hover:text-white border border-slate-800"
+                    }`}
+                  >
+                    {catName} ({cat.plats.length})
+                  </button>
+                );
+              })}
+            </nav>
+          ) : null}
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="mx-auto max-w-md px-4 py-6 sm:max-w-xl space-y-8">
+        {categories.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-slate-800 bg-slate-900/50 p-8 text-center">
+            <p className="text-sm text-slate-400">
+              {getTranslation(langue, "menu", "aucunPlat")}
+            </p>
+          </div>
+        ) : (
+          filteredCategories.map((cat) => {
+            const catName = getCategoryNom(cat);
+            if (activeCategoryId !== "all" && cat.id !== activeCategoryId) {
+              return null;
+            }
+
+            return (
+              <section key={cat.id} className="space-y-4">
+                <div className="flex items-center gap-3 border-b border-slate-800/80 pb-2">
+                  <h2 className="text-lg font-black tracking-tight text-white text-start">
+                    {catName}
+                  </h2>
+                  <span className="h-1 flex-1 rounded-full bg-slate-800" />
+                </div>
+
+                {cat.plats.length === 0 ? (
+                  <p className="text-xs text-slate-500 italic text-start">
+                    {getTranslation(langue, "menu", "aucunPlat")}
+                  </p>
+                ) : (
+                  <div className="grid gap-3">
+                    {cat.plats.map((plat) => (
+                      <PlatCard key={plat.id} plat={plat} langue={langue} />
+                    ))}
+                  </div>
+                )}
+              </section>
+            );
+          })
+        )}
+      </main>
+
+      {/* Footer */}
+      <footer className="mt-12 border-t border-slate-900 bg-slate-950 py-6 text-center text-xs text-slate-600">
+        <p>© {new Date().getFullYear()} {restaurant.nom} • Menu Digital QR</p>
+      </footer>
+    </div>
+  );
+}
