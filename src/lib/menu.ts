@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { prisma } from "@/lib/prisma";
 import type { CategoryPublic, RestaurantPublic } from "@/types";
 
@@ -6,7 +7,9 @@ export interface PublicMenuData {
   categories: CategoryPublic[];
 }
 
-export async function getPublicMenu(restaurantId: string): Promise<PublicMenuData | null> {
+export const getPublicMenu = cache(async function getPublicMenu(
+  restaurantId: string
+): Promise<PublicMenuData | null> {
   if (!restaurantId || typeof restaurantId !== "string") {
     return null;
   }
@@ -17,6 +20,7 @@ export async function getPublicMenu(restaurantId: string): Promise<PublicMenuDat
       id: true,
       nom: true,
       logoUrl: true,
+      devise: true,
       categories: {
         orderBy: { ordre: "asc" },
         select: {
@@ -76,4 +80,4 @@ export async function getPublicMenu(restaurantId: string): Promise<PublicMenuDat
     restaurant: restaurantData,
     categories: serializedCategories,
   };
-}
+});

@@ -4,6 +4,7 @@ export interface RestaurantPublic {
   id: string;
   nom: string;
   logoUrl: string | null;
+  devise: string;
 }
 
 export interface CategoryPublic {

@@ -1,17 +1,18 @@
 "use client";
 
 import { useState } from "react";
+import { formatPrix, isDevise } from "@/lib/devise";
 import type { Langue, PlatPublic } from "@/types";
 
 interface PlatCardProps {
   plat: PlatPublic;
   langue: Langue;
+  devise: string;
 }
 
-export default function PlatCard({ plat, langue }: PlatCardProps) {
+export default function PlatCard({ plat, langue, devise }: PlatCardProps) {
   const [imageError, setImageError] = useState(false);
 
-  // Resolution with FR fallback
   const getNom = (): string => {
     if (langue === "ar" && plat.nomAr && plat.nomAr.trim() !== "") {
       return plat.nomAr;
@@ -35,18 +36,10 @@ export default function PlatCard({ plat, langue }: PlatCardProps) {
   const nom = getNom();
   const description = getDescription();
 
-  const formattedPrix = new Intl.NumberFormat(
-    langue === "ar" ? "ar-SA" : langue === "en" ? "en-US" : "fr-FR",
-    {
-      style: "currency",
-      currency: "EUR",
-      minimumFractionDigits: 2,
-    }
-  ).format(plat.prix);
+  const formattedPrix = formatPrix(plat.prix, isDevise(devise) ? devise : "EUR");
 
   return (
     <article className="group relative flex flex-row items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-900/90 p-4 shadow-lg backdrop-blur-sm transition-all duration-200 hover:border-amber-500/40 hover:bg-slate-900 hover:shadow-amber-500/5">
-      {/* Content Side */}
       <div className="flex flex-1 flex-col justify-between text-start min-w-0 space-y-2">
         <div>
           <h3 className="text-base font-bold tracking-tight text-white group-hover:text-amber-400 transition-colors">
@@ -66,7 +59,6 @@ export default function PlatCard({ plat, langue }: PlatCardProps) {
         </div>
       </div>
 
-      {/* Image Thumbnail / Clean Placeholder */}
       <div className="relative h-24 w-24 sm:h-28 sm:w-28 flex-shrink-0 overflow-hidden rounded-xl bg-slate-800 border border-slate-700/80 shadow-inner">
         {plat.photoUrl && !imageError ? (
           <img

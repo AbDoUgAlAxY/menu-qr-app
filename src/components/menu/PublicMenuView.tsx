@@ -88,7 +88,6 @@ export default function PublicMenuView({
         mounted ? "opacity-100" : "opacity-90"
       }`}
     >
-      {/* Header Banner */}
       <header className="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md shadow-lg">
         <div className="mx-auto max-w-md px-4 py-4 sm:max-w-xl">
           <div className="flex items-center justify-between gap-3">
@@ -114,14 +113,12 @@ export default function PublicMenuView({
               </div>
             </div>
 
-            {/* Language Switcher */}
             <LanguageSwitcher
               currentLang={langue}
               onLanguageChange={handleLanguageChange}
             />
           </div>
 
-          {/* Search bar */}
           <div className="mt-3">
             <div className="relative">
               <input
@@ -149,7 +146,6 @@ export default function PublicMenuView({
             </div>
           </div>
 
-          {/* Category Pill Tabs */}
           {categories.length > 0 ? (
             <nav
               aria-label="Navigation par catégorie"
@@ -190,7 +186,6 @@ export default function PublicMenuView({
         </div>
       </header>
 
-      {/* Main Content */}
       <main className="mx-auto max-w-md px-4 py-6 sm:max-w-xl space-y-8">
         {categories.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-slate-800 bg-slate-900/50 p-8 text-center">
@@ -221,7 +216,7 @@ export default function PublicMenuView({
                 ) : (
                   <div className="grid gap-3">
                     {cat.plats.map((plat) => (
-                      <PlatCard key={plat.id} plat={plat} langue={langue} />
+                      <PlatCard key={plat.id} plat={plat} langue={langue} devise={restaurant.devise} />
                     ))}
                   </div>
                 )}
@@ -231,7 +226,6 @@ export default function PublicMenuView({
         )}
       </main>
 
-      {/* Footer */}
       <footer className="mt-12 border-t border-slate-900 bg-slate-950 py-6 text-center text-xs text-slate-600">
         <p>© {new Date().getFullYear()} {restaurant.nom} • Menu Digital QR</p>
       </footer>

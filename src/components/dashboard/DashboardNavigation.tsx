@@ -12,6 +12,7 @@ const navigationItems = [
   { href: "/dashboard/categories", label: "Catégories" },
   { href: "/dashboard/plats", label: "Plats" },
   { href: "/dashboard/qrcode", label: "QR code" },
+  { href: "/dashboard/parametres", label: "Paramètres" },
 ];
 
 function isActivePath(pathname: string, href: string): boolean {

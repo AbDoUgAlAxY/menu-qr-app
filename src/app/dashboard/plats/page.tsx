@@ -7,6 +7,7 @@ import PlatForm, {
 } from "@/components/dashboard/PlatForm";
 import Button from "@/components/ui/Button";
 import ErrorMessage from "@/components/ui/ErrorMessage";
+import { formatPrix, isDevise, type Devise } from "@/lib/devise";
 import type { ApiResponse, CategoryPublic, PlatPublic } from "@/types";
 
 interface EditingPlat extends PlatFormInitialValues {
@@ -21,12 +22,13 @@ function getRequestErrorMessage(error: unknown, fallback: string): string {
   return error instanceof Error ? error.message : fallback;
 }
 
-function formatPrice(price: number): string {
-  return `${price.toFixed(2)} €`;
+function formatPrice(price: number, devise: Devise): string {
+  return formatPrix(price, devise);
 }
 
 export default function PlatsPage() {
   const [categories, setCategories] = useState<CategoryPublic[]>([]);
+  const [devise, setDevise] = useState<Devise>("EUR");
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -37,14 +39,22 @@ export default function PlatsPage() {
     setIsLoading(true);
 
     try {
-      const response = await fetch("/api/categories", { credentials: "include" });
-      const result = await readApiResponse<CategoryPublic[]>(response);
+      const [categoriesResponse, restaurantResponse] = await Promise.all([
+        fetch("/api/categories", { credentials: "include" }),
+        fetch("/api/restaurant", { credentials: "include" }),
+      ]);
+      const result = await readApiResponse<CategoryPublic[]>(categoriesResponse);
+      const restaurantResult = await readApiResponse<{ devise: string }>(restaurantResponse);
 
       if (!result.success) {
         throw new Error(result.error);
       }
 
       setCategories(result.data);
+
+      if (restaurantResult.success && isDevise(restaurantResult.data.devise)) {
+        setDevise(restaurantResult.data.devise);
+      }
     } catch (requestError: unknown) {
       setError(getRequestErrorMessage(requestError, "Impossible de charger les plats."));
     } finally {
@@ -173,7 +183,7 @@ export default function PlatsPage() {
         {isLoading ? <p className="mt-3 text-sm text-slate-600">Chargement des catégories…</p> : null}
         {!isLoading && categories.length === 0 ? (
           <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
-            Créez d’abord une catégorie avant d’ajouter un plat.
+            Créez d'abord une catégorie avant d'ajouter un plat.
           </p>
         ) : null}
         <div className="mt-4 max-w-2xl">
@@ -244,7 +254,7 @@ export default function PlatsPage() {
                                 </span>
                               </div>
                               <p className="mt-2 text-lg font-semibold text-indigo-700">
-                                {formatPrice(plat.prix)}
+                                {formatPrice(plat.prix, devise)}
                               </p>
                               {plat.descriptionFr ? (
                                 <p className="mt-2 text-sm text-slate-600">{plat.descriptionFr}</p>

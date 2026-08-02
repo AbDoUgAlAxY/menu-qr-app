@@ -15,6 +15,7 @@ model Restaurant {
   email        String     @unique
   passwordHash String
   logoUrl      String?
+  devise       String     @default("EUR")
   createdAt    DateTime   @default(now())
   categories   Category[]
   qrCode       QrCode?
