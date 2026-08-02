@@ -62,7 +62,7 @@ function getInitialState(initialValues: PlatFormInitialValues | undefined, categ
 function getUploadErrorMessage(error: unknown): string {
   return error instanceof Error
     ? error.message
-    : "Impossible d’envoyer la photo. Vérifiez votre connexion puis réessayez.";
+    : "Impossible d'envoyer la photo. Vérifiez votre connexion puis réessayez.";
 }
 
 export default function PlatForm({
@@ -105,7 +105,7 @@ export default function PlatForm({
       const result = (await response.json()) as ApiResponse<UploadPhotoData>;
 
       if (!response.ok || !result.success || !result.data.url) {
-        throw new Error(result.success ? "Impossible d’envoyer la photo. Veuillez réessayer." : result.error);
+        throw new Error(result.success ? "Impossible d'envoyer la photo. Veuillez réessayer." : result.error);
       }
 
       setForm((current) => ({ ...current, photoUrl: result.data.url }));

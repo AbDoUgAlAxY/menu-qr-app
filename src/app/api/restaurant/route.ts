@@ -3,6 +3,16 @@ import { getRestaurantIdFromRequest } from "@/lib/auth-context";
 import { prisma } from "@/lib/prisma";
 import { updateRestaurantSchema } from "@/lib/validators/restaurant";
 
+const RESTAURANT_SELECT = {
+  id: true,
+  nom: true,
+  email: true,
+  devise: true,
+  logoUrl: true,
+  couleurFond: true,
+  imageFondUrl: true,
+} as const;
+
 function unauthorizedResponse() {
   return NextResponse.json(
     { success: false, error: "Non autorisé" },
@@ -20,7 +30,7 @@ export async function GET(request: Request) {
   try {
     const restaurant = await prisma.restaurant.findUnique({
       where: { id: restaurantId },
-      select: { id: true, nom: true, email: true, devise: true, logoUrl: true },
+      select: RESTAURANT_SELECT,
     });
 
     if (!restaurant) {
@@ -69,11 +79,18 @@ export async function PUT(request: Request) {
     );
   }
 
+  const { devise, couleurFond, imageFondUrl } = validation.data;
+
   try {
     const restaurant = await prisma.restaurant.update({
       where: { id: restaurantId },
-      data: { devise: validation.data.devise },
-      select: { id: true, nom: true, email: true, devise: true, logoUrl: true },
+      data: {
+        ...(devise !== undefined ? { devise } : {}),
+        // Choisir une couleur de fond retire l'image de fond (mutuellement exclusifs)
+        ...(couleurFond !== undefined ? { couleurFond, imageFondUrl: null } : {}),
+        ...(imageFondUrl !== undefined ? { imageFondUrl } : {}),
+      },
+      select: RESTAURANT_SELECT,
     });
 
     return NextResponse.json({ success: true, data: restaurant });

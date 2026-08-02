@@ -80,14 +80,32 @@ export default function PublicMenuView({
 
   const isRtl = langue === "ar";
 
+  const backgroundStyle: React.CSSProperties = restaurant.imageFondUrl
+    ? {
+        backgroundImage: `url(${restaurant.imageFondUrl})`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundAttachment: "fixed",
+      }
+    : restaurant.couleurFond
+      ? { backgroundColor: restaurant.couleurFond }
+      : {};
+
   return (
     <div
       dir={isRtl ? "rtl" : "ltr"}
       lang={langue}
-      className={`min-h-screen bg-slate-950 text-slate-100 font-sans transition-all ${
-        mounted ? "opacity-100" : "opacity-90"
-      }`}
+      style={backgroundStyle}
+      className={`relative min-h-screen text-slate-100 font-sans transition-all ${
+        restaurant.imageFondUrl || restaurant.couleurFond ? "" : "bg-slate-950"
+      } ${mounted ? "opacity-100" : "opacity-90"}`}
     >
+      {/* Voile semi-transparent : garde le texte lisible quel que soit le fond choisi par le restaurateur */}
+      {restaurant.imageFondUrl || restaurant.couleurFond ? (
+        <div className="pointer-events-none fixed inset-0 z-0 bg-slate-950/55" aria-hidden="true" />
+      ) : null}
+
+      <div className="relative z-10">
       <header className="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md shadow-lg">
         <div className="mx-auto max-w-md px-4 py-4 sm:max-w-xl">
           <div className="flex items-center justify-between gap-3">
@@ -229,6 +247,7 @@ export default function PublicMenuView({
       <footer className="mt-12 border-t border-slate-900 bg-slate-950 py-6 text-center text-xs text-slate-600">
         <p>© {new Date().getFullYear()} {restaurant.nom} • Menu Digital QR</p>
       </footer>
+      </div>
     </div>
   );
 }

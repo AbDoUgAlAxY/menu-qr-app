@@ -16,6 +16,8 @@ model Restaurant {
   passwordHash String
   logoUrl      String?
   devise       String     @default("EUR")
+  couleurFond  String?
+  imageFondUrl String?
   createdAt    DateTime   @default(now())
   categories   Category[]
   qrCode       QrCode?

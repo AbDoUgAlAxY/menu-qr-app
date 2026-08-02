@@ -95,13 +95,15 @@ export default function RegisterPage() {
         return;
       }
 
-      setApiError(
-        response.status === 409
-          ? "Un compte existe déjà avec cette adresse email."
-          : result.success
-            ? "Impossible de créer le compte."
+      if (!result.success) {
+        setApiError(
+          response.status === 409
+            ? "Un compte existe déjà avec cette adresse email."
             : result.error,
-      );
+        );
+      } else {
+        setApiError("Impossible de créer le compte.");
+      }
     } catch {
       setApiError("Une erreur réseau est survenue. Veuillez réessayer.");
     } finally {

@@ -88,13 +88,15 @@ export default function LoginPage() {
         return;
       }
 
-      setApiError(
-        response.status === 401
-          ? "Email ou mot de passe incorrect."
-          : result.success
-            ? "Impossible de se connecter."
+      if (!result.success) {
+        setApiError(
+          response.status === 401
+            ? "Email ou mot de passe incorrect."
             : result.error,
-      );
+        );
+      } else {
+        setApiError("Impossible de se connecter.");
+      }
     } catch {
       setApiError("Une erreur réseau est survenue. Veuillez réessayer.");
     } finally {

@@ -21,6 +21,8 @@ export const getPublicMenu = cache(async function getPublicMenu(
       nom: true,
       logoUrl: true,
       devise: true,
+      couleurFond: true,
+      imageFondUrl: true,
       categories: {
         orderBy: { ordre: "asc" },
         select: {
