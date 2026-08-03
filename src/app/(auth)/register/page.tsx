@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
+import AnimatedBackground3D from "@/components/three/AnimatedBackground3D";
 import Button from "@/components/ui/Button";
 import ErrorMessage from "@/components/ui/ErrorMessage";
 import Input from "@/components/ui/Input";
@@ -99,7 +100,7 @@ export default function RegisterPage() {
         setApiError(
           response.status === 409
             ? "Un compte existe déjà avec cette adresse email."
-            : result.error,
+            : result.error
         );
       } else {
         setApiError("Impossible de créer le compte.");
@@ -112,11 +113,19 @@ export default function RegisterPage() {
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-8 sm:px-6">
-      <section className="w-full max-w-md rounded-xl bg-white p-6 shadow-lg sm:p-8">
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#FDF6EC] px-4 py-8 sm:px-6">
+      <AnimatedBackground3D primaryColor={0x8aa362} accentColor={0xe07a5f} variant="sphere" />
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[#FDF6EC]/30 via-[#FDF6EC]/70 to-[#FDF6EC]" />
+
+      <section className="relative w-full max-w-md rounded-2xl border border-[#EFE3D3] bg-white/85 p-6 shadow-xl shadow-[#8AA362]/10 backdrop-blur-xl sm:p-8">
         <div className="mb-6 text-center">
-          <h1 className="text-2xl font-bold text-slate-900">Créez votre compte restaurateur</h1>
-          <p className="mt-2 text-sm text-slate-600">
+          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-[#8AA362] to-[#E07A5F] text-lg font-black text-white shadow-lg shadow-[#8AA362]/30">
+            QR
+          </div>
+          <h1 className="text-2xl font-bold tracking-tight text-[#2B2118]">
+            Créez votre compte restaurateur
+          </h1>
+          <p className="mt-2 text-sm text-[#7A6C5D]">
             Gérez votre menu et votre QR code depuis un seul espace.
           </p>
         </div>
@@ -152,11 +161,11 @@ export default function RegisterPage() {
           </Button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-slate-600">
+        <p className="mt-6 text-center text-sm text-[#7A6C5D]">
           Déjà un compte ?{" "}
           <Link
             href="/login"
-            className="font-semibold text-indigo-600 underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+            className="font-semibold text-[#E07A5F] underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E07A5F]"
           >
             Se connecter
           </Link>

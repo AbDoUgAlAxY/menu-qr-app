@@ -13,9 +13,9 @@ interface ButtonProps {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-indigo-600 text-white hover:bg-indigo-700 focus-visible:outline-indigo-600",
+    "bg-[#E07A5F] text-white hover:bg-[#CC6A50] focus-visible:outline-[#E07A5F]",
   secondary:
-    "border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 focus-visible:outline-slate-600",
+    "border border-[#E4D8C8] bg-white text-[#4A3F35] hover:bg-[#FBF3E7] focus-visible:outline-[#8AA362]",
 };
 
 export default function Button({

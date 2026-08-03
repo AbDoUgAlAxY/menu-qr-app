@@ -53,10 +53,10 @@ export default function DashboardNavigation() {
   }
 
   return (
-    <header className="border-b border-slate-200 bg-white shadow-sm">
+    <header className="border-b border-[#EFE3D3] bg-white shadow-sm">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between lg:gap-8">
-          <Link href="/dashboard" className="text-lg font-bold text-indigo-700">
+          <Link href="/dashboard" className="text-lg font-bold text-[#C96A4F]">
             Menu QR
           </Link>
           <nav aria-label="Navigation du dashboard" className="flex flex-wrap gap-2">
@@ -70,8 +70,8 @@ export default function DashboardNavigation() {
                   aria-current={active ? "page" : undefined}
                   className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                     active
-                      ? "bg-indigo-100 text-indigo-800"
-                      : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                      ? "bg-[#F5E6D3] text-[#8A4A2E]"
+                      : "text-[#7A6C5D] hover:bg-[#F5EDE0] hover:text-[#2B2118]"
                   }`}
                 >
                   {item.label}

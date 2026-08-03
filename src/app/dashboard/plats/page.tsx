@@ -172,17 +172,17 @@ export default function PlatsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Gestion des plats</h1>
-        <p className="mt-1 text-sm text-slate-600">Ajoutez, modifiez et rendez vos plats disponibles.</p>
+        <h1 className="text-2xl font-bold text-[#2B2118]">Gestion des plats</h1>
+        <p className="mt-1 text-sm text-[#7A6C5D]">Ajoutez, modifiez et rendez vos plats disponibles.</p>
       </div>
 
       {error ? <ErrorMessage message={error} /> : null}
 
-      <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
-        <h2 className="text-lg font-semibold text-slate-900">Ajouter un plat</h2>
-        {isLoading ? <p className="mt-3 text-sm text-slate-600">Chargement des catégories…</p> : null}
+      <section className="rounded-xl border border-[#EFE3D3] bg-white p-4 shadow-sm sm:p-6">
+        <h2 className="text-lg font-semibold text-[#2B2118]">Ajouter un plat</h2>
+        {isLoading ? <p className="mt-3 text-sm text-[#7A6C5D]">Chargement des catégories…</p> : null}
         {!isLoading && categories.length === 0 ? (
-          <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+          <p className="mt-3 rounded-lg border border-[#F0DAC8] bg-[#FBF3E7] p-3 text-sm text-[#8A4A2E]">
             Créez d'abord une catégorie avant d'ajouter un plat.
           </p>
         ) : null}
@@ -192,18 +192,18 @@ export default function PlatsPage() {
       </section>
 
       <section aria-labelledby="plats-list-title">
-        <h2 id="plats-list-title" className="text-lg font-semibold text-slate-900">
+        <h2 id="plats-list-title" className="text-lg font-semibold text-[#2B2118]">
           Vos plats par catégorie
         </h2>
 
         {isLoading ? (
-          <p className="mt-4 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600">
+          <p className="mt-4 rounded-xl border border-[#EFE3D3] bg-white p-4 text-sm text-[#7A6C5D]">
             Chargement des plats…
           </p>
         ) : null}
 
         {!isLoading && categories.length === 0 ? (
-          <p className="mt-4 rounded-xl border border-dashed border-slate-300 bg-white p-6 text-sm text-slate-600">
+          <p className="mt-4 rounded-xl border border-dashed border-[#E4D8C8] bg-white p-6 text-sm text-[#7A6C5D]">
             Aucune catégorie pour le moment. Ajoutez-en une pour commencer votre menu.
           </p>
         ) : null}
@@ -211,23 +211,23 @@ export default function PlatsPage() {
         {!isLoading && categories.length > 0 ? (
           <div className="mt-4 space-y-5">
             {categories.map((category) => (
-              <section key={category.id} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+              <section key={category.id} className="rounded-xl border border-[#EFE3D3] bg-white p-4 shadow-sm sm:p-6">
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-                  <h3 className="text-base font-semibold text-slate-900">{category.nomFr}</h3>
-                  <span className="text-sm text-slate-500">
+                  <h3 className="text-base font-semibold text-[#2B2118]">{category.nomFr}</h3>
+                  <span className="text-sm text-[#9C8C7A]">
                     {category.plats.length} {category.plats.length > 1 ? "plats" : "plat"}
                   </span>
                 </div>
 
                 {category.plats.length === 0 ? (
-                  <p className="mt-4 text-sm text-slate-600">Aucun plat dans cette catégorie.</p>
+                  <p className="mt-4 text-sm text-[#7A6C5D]">Aucun plat dans cette catégorie.</p>
                 ) : (
                   <div className="mt-4 space-y-3">
                     {category.plats.map((plat) => (
-                      <article key={plat.id} className="rounded-lg border border-slate-200 p-4">
+                      <article key={plat.id} className="rounded-lg border border-[#EFE3D3] p-4">
                         {editingPlat?.id === plat.id ? (
                           <>
-                            <h4 className="font-semibold text-slate-900">Modifier le plat</h4>
+                            <h4 className="font-semibold text-[#2B2118]">Modifier le plat</h4>
                             <div className="mt-4 max-w-2xl">
                               <PlatForm
                                 categories={categories}
@@ -242,22 +242,22 @@ export default function PlatsPage() {
                           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                             <div>
                               <div className="flex flex-wrap items-center gap-2">
-                                <h4 className="font-semibold text-slate-900">{plat.nomFr}</h4>
+                                <h4 className="font-semibold text-[#2B2118]">{plat.nomFr}</h4>
                                 <span
                                   className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
                                     plat.disponible
-                                      ? "bg-emerald-100 text-emerald-800"
-                                      : "bg-slate-200 text-slate-700"
+                                      ? "bg-[#E5EDD4] text-[#5C7239]"
+                                      : "bg-[#EFE3D3] text-[#4A3F35]"
                                   }`}
                                 >
                                   {plat.disponible ? "Disponible" : "Indisponible"}
                                 </span>
                               </div>
-                              <p className="mt-2 text-lg font-semibold text-indigo-700">
+                              <p className="mt-2 text-lg font-semibold text-[#C96A4F]">
                                 {formatPrice(plat.prix, devise)}
                               </p>
                               {plat.descriptionFr ? (
-                                <p className="mt-2 text-sm text-slate-600">{plat.descriptionFr}</p>
+                                <p className="mt-2 text-sm text-[#7A6C5D]">{plat.descriptionFr}</p>
                               ) : null}
                             </div>
                             <div className="flex flex-col gap-2 sm:min-w-32">

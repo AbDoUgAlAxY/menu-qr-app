@@ -94,29 +94,29 @@ export default function QrCodePage() {
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Votre QR code</h1>
-        <p className="mt-1 text-sm text-slate-600">
+        <h1 className="text-2xl font-bold text-[#2B2118]">Votre QR code</h1>
+        <p className="mt-1 text-sm text-[#7A6C5D]">
           Imprimez-le ou partagez le lien pour permettre à vos clients d&apos;accéder à votre menu.
         </p>
       </div>
 
       {isMenuEmpty ? (
-        <p className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+        <p className="rounded-xl border border-[#F0DAC8] bg-[#FBF3E7] p-4 text-sm text-[#8A4A2E]">
           Votre menu est vide. Ajoutez des catégories et des plats avant de partager ce QR code.
         </p>
       ) : null}
 
       {imageError ? <ErrorMessage message={imageError} /> : null}
 
-      <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
-        <h2 className="text-lg font-semibold text-slate-900">QR code de votre menu</h2>
+      <section className="rounded-xl border border-[#EFE3D3] bg-white p-4 shadow-sm sm:p-6">
+        <h2 className="text-lg font-semibold text-[#2B2118]">QR code de votre menu</h2>
         <div className="mt-5 flex justify-center">
           <div
-            className="relative flex aspect-square w-full max-w-sm items-center justify-center rounded-xl bg-slate-100 p-4"
+            className="relative flex aspect-square w-full max-w-sm items-center justify-center rounded-xl bg-[#F5EDE0] p-4"
             aria-busy={isImageLoading}
           >
             {isImageLoading ? (
-              <span className="h-10 w-10 animate-spin rounded-full border-4 border-indigo-200 border-t-indigo-600" aria-label="Chargement du QR code" />
+              <span className="h-10 w-10 animate-spin rounded-full border-4 border-[#F0DAC8] border-t-[#E07A5F]" aria-label="Chargement du QR code" />
             ) : null}
             <img
               src={qrImageUrl}
@@ -142,9 +142,9 @@ export default function QrCodePage() {
         ) : null}
       </section>
 
-      <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
-        <h2 className="text-lg font-semibold text-slate-900">Lien de votre menu</h2>
-        <p className="mt-2 break-all rounded-lg bg-slate-50 p-3 font-mono text-sm text-slate-700 select-all">
+      <section className="rounded-xl border border-[#EFE3D3] bg-white p-4 shadow-sm sm:p-6">
+        <h2 className="text-lg font-semibold text-[#2B2118]">Lien de votre menu</h2>
+        <p className="mt-2 break-all rounded-lg bg-[#FDF6EC] p-3 font-mono text-sm text-[#4A3F35] select-all">
           {targetUrl ?? "Chargement du lien…"}
         </p>
         <div className="mt-4 max-w-xs">
@@ -158,26 +158,26 @@ export default function QrCodePage() {
             Copier le lien
           </Button>
         </div>
-        {copyMessage ? <p className="mt-3 text-sm text-slate-600" role="status">{copyMessage}</p> : null}
+        {copyMessage ? <p className="mt-3 text-sm text-[#7A6C5D]" role="status">{copyMessage}</p> : null}
       </section>
 
-      <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
-        <h2 className="text-lg font-semibold text-slate-900">Télécharger</h2>
-        <p className="mt-1 text-sm text-slate-600">
+      <section className="rounded-xl border border-[#EFE3D3] bg-white p-4 shadow-sm sm:p-6">
+        <h2 className="text-lg font-semibold text-[#2B2118]">Télécharger</h2>
+        <p className="mt-1 text-sm text-[#7A6C5D]">
           Le PNG est idéal pour le web. Le PDF A4 est prêt à imprimer.
         </p>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <a
             href="/api/qrcode"
             download="qrcode-menu.png"
-            className="inline-flex w-full items-center justify-center rounded-lg bg-indigo-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+            className="inline-flex w-full items-center justify-center rounded-lg bg-[#E07A5F] px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#C96A4F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E07A5F]"
           >
             Télécharger en PNG
           </a>
           <a
             href="/api/qrcode/pdf"
             download="qrcode-menu.pdf"
-            className="inline-flex w-full items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-700 shadow-sm transition-colors hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-600"
+            className="inline-flex w-full items-center justify-center rounded-lg border border-[#E4D8C8] bg-white px-4 py-3 text-sm font-semibold text-[#4A3F35] shadow-sm transition-colors hover:bg-[#FDF6EC] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7A6C5D]"
           >
             Télécharger en PDF
           </a>

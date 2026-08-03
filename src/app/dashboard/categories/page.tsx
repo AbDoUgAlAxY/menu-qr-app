@@ -143,33 +143,33 @@ export default function CategoriesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Gestion des catégories</h1>
-        <p className="mt-1 text-sm text-slate-600">Organisez les sections de votre menu.</p>
+        <h1 className="text-2xl font-bold text-[#2B2118]">Gestion des catégories</h1>
+        <p className="mt-1 text-sm text-[#7A6C5D]">Organisez les sections de votre menu.</p>
       </div>
 
       {error ? <ErrorMessage message={error} /> : null}
 
-      <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
-        <h2 className="text-lg font-semibold text-slate-900">Ajouter une catégorie</h2>
-        <p className="mt-1 text-sm text-slate-600">Le nom français est obligatoire.</p>
+      <section className="rounded-xl border border-[#EFE3D3] bg-white p-4 shadow-sm sm:p-6">
+        <h2 className="text-lg font-semibold text-[#2B2118]">Ajouter une catégorie</h2>
+        <p className="mt-1 text-sm text-[#7A6C5D]">Le nom français est obligatoire.</p>
         <div className="mt-4 max-w-xl">
           <CategoryForm onSubmit={createCategory} isSubmitting={isSubmitting} />
         </div>
       </section>
 
       <section aria-labelledby="categories-list-title">
-        <h2 id="categories-list-title" className="text-lg font-semibold text-slate-900">
+        <h2 id="categories-list-title" className="text-lg font-semibold text-[#2B2118]">
           Vos catégories
         </h2>
 
         {isLoading ? (
-          <p className="mt-4 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600">
+          <p className="mt-4 rounded-xl border border-[#EFE3D3] bg-white p-4 text-sm text-[#7A6C5D]">
             Chargement des catégories…
           </p>
         ) : null}
 
         {!isLoading && categories.length === 0 ? (
-          <p className="mt-4 rounded-xl border border-dashed border-slate-300 bg-white p-6 text-sm text-slate-600">
+          <p className="mt-4 rounded-xl border border-dashed border-[#E4D8C8] bg-white p-6 text-sm text-[#7A6C5D]">
             Aucune catégorie pour le moment, ajoutez-en une.
           </p>
         ) : null}
@@ -177,10 +177,10 @@ export default function CategoriesPage() {
         {!isLoading && categories.length > 0 ? (
           <div className="mt-4 space-y-3">
             {categories.map((category) => (
-              <article key={category.id} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+              <article key={category.id} className="rounded-xl border border-[#EFE3D3] bg-white p-4 shadow-sm">
                 {editingCategory?.id === category.id ? (
                   <>
-                    <h3 className="text-base font-semibold text-slate-900">Modifier la catégorie</h3>
+                    <h3 className="text-base font-semibold text-[#2B2118]">Modifier la catégorie</h3>
                     <div className="mt-4 max-w-xl">
                       <CategoryForm
                         initialValues={{ nomFr: category.nomFr }}
@@ -193,8 +193,8 @@ export default function CategoriesPage() {
                 ) : (
                   <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                      <h3 className="font-semibold text-slate-900">{category.nomFr}</h3>
-                      <p className="mt-1 text-sm text-slate-600">
+                      <h3 className="font-semibold text-[#2B2118]">{category.nomFr}</h3>
+                      <p className="mt-1 text-sm text-[#7A6C5D]">
                         {category.plats.length} {category.plats.length > 1 ? "plats" : "plat"}
                       </p>
                     </div>

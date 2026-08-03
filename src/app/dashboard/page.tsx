@@ -87,10 +87,10 @@ export default function DashboardHomePage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">
+        <h1 className="text-2xl font-bold text-[#2B2118]">
           {isLoading || !restaurant ? "Bonjour" : `Bonjour, ${restaurant.nom}`}
         </h1>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-sm text-[#7A6C5D]">
           Voici un aperçu de votre menu.
         </p>
       </div>
@@ -98,22 +98,22 @@ export default function DashboardHomePage() {
       {error ? <ErrorMessage message={error} /> : null}
 
       {isLoading ? (
-        <p className="rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600">
+        <p className="rounded-xl border border-[#EFE3D3] bg-white p-4 text-sm text-[#7A6C5D]">
           Chargement…
         </p>
       ) : (
         <div className="grid gap-4 sm:grid-cols-3">
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <p className="text-sm font-medium text-slate-600">Catégories</p>
-            <p className="mt-2 text-3xl font-bold text-indigo-700">{categoriesCount}</p>
+          <div className="rounded-xl border border-[#EFE3D3] bg-white p-5 shadow-sm">
+            <p className="text-sm font-medium text-[#7A6C5D]">Catégories</p>
+            <p className="mt-2 text-3xl font-bold text-[#C96A4F]">{categoriesCount}</p>
           </div>
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <p className="text-sm font-medium text-slate-600">Plats</p>
-            <p className="mt-2 text-3xl font-bold text-indigo-700">{platsCount}</p>
+          <div className="rounded-xl border border-[#EFE3D3] bg-white p-5 shadow-sm">
+            <p className="text-sm font-medium text-[#7A6C5D]">Plats</p>
+            <p className="mt-2 text-3xl font-bold text-[#C96A4F]">{platsCount}</p>
           </div>
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <p className="text-sm font-medium text-slate-600">Devise</p>
-            <p className="mt-2 text-3xl font-bold text-indigo-700">
+          <div className="rounded-xl border border-[#EFE3D3] bg-white p-5 shadow-sm">
+            <p className="text-sm font-medium text-[#7A6C5D]">Devise</p>
+            <p className="mt-2 text-3xl font-bold text-[#C96A4F]">
               {restaurant && isDevise(restaurant.devise)
                 ? getDeviseLabel(restaurant.devise).split(" ")[0]
                 : "—"}
@@ -123,7 +123,7 @@ export default function DashboardHomePage() {
       )}
 
       {!isLoading && categoriesCount === 0 ? (
-        <p className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+        <p className="rounded-xl border border-[#F0DAC8] bg-[#FBF3E7] p-4 text-sm text-[#8A4A2E]">
           Votre menu est encore vide.{" "}
           <Link href="/dashboard/categories" className="font-semibold underline">
             Ajoutez votre première catégorie
@@ -133,16 +133,16 @@ export default function DashboardHomePage() {
       ) : null}
 
       <div>
-        <h2 className="text-lg font-semibold text-slate-900">Accès rapide</h2>
+        <h2 className="text-lg font-semibold text-[#2B2118]">Accès rapide</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           {shortcuts.map((shortcut) => (
             <Link
               key={shortcut.href}
               href={shortcut.href}
-              className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-indigo-300 hover:bg-indigo-50"
+              className="rounded-xl border border-[#EFE3D3] bg-white p-5 shadow-sm transition-colors hover:border-[#E9C9B8] hover:bg-[#FBF3E7]"
             >
-              <h3 className="font-semibold text-slate-900">{shortcut.title}</h3>
-              <p className="mt-1 text-sm text-slate-600">{shortcut.description}</p>
+              <h3 className="font-semibold text-[#2B2118]">{shortcut.title}</h3>
+              <p className="mt-1 text-sm text-[#7A6C5D]">{shortcut.description}</p>
             </Link>
           ))}
         </div>

@@ -22,7 +22,7 @@ export default function LanguageSwitcher({
       tabIndex={-1}
       role="group"
       aria-label="Sélecteur de langue"
-      className="inline-flex items-center gap-1 rounded-full border border-slate-700/60 bg-slate-800/80 p-1 shadow-inner backdrop-blur-md"
+      className="inline-flex items-center gap-1 rounded-full border border-[#EFE3D3] bg-white/90 p-1 shadow-sm backdrop-blur-md"
     >
       {LANGUAGES.map((lang) => {
         const isActive = currentLang === lang.code;
@@ -34,8 +34,8 @@ export default function LanguageSwitcher({
             aria-pressed={isActive}
             className={`flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition-all duration-200 ${
               isActive
-                ? "bg-amber-500 text-slate-950 shadow-md scale-105"
-                : "text-slate-300 hover:text-white hover:bg-slate-700/50"
+                ? "bg-[#E07A5F] text-white shadow-md scale-105"
+                : "text-[#7A6C5D] hover:text-[#2B2118] hover:bg-[#FBF3E7]"
             }`}
           >
             <span>{lang.flag}</span>

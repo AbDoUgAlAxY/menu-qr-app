@@ -198,27 +198,27 @@ export default function ParametresPage() {
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Paramètres</h1>
-        <p className="mt-1 text-sm text-slate-600">
+        <h1 className="text-2xl font-bold text-[#2B2118]">Paramètres</h1>
+        <p className="mt-1 text-sm text-[#7A6C5D]">
           Configurez les préférences de votre restaurant.
         </p>
       </div>
 
       {error ? <ErrorMessage message={error} /> : null}
       {successMessage ? (
-        <p className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800" role="status">
+        <p className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-[#5C7239]" role="status">
           {successMessage}
         </p>
       ) : null}
 
-      <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
-        <h2 className="text-lg font-semibold text-slate-900">Devise du menu</h2>
-        <p className="mt-1 text-sm text-slate-600">
+      <section className="rounded-xl border border-[#EFE3D3] bg-white p-4 shadow-sm sm:p-6">
+        <h2 className="text-lg font-semibold text-[#2B2118]">Devise du menu</h2>
+        <p className="mt-1 text-sm text-[#7A6C5D]">
           Les prix de vos plats seront affichés dans cette devise, pour vous et pour vos clients.
         </p>
 
         {isLoading ? (
-          <p className="mt-4 text-sm text-slate-600">Chargement…</p>
+          <p className="mt-4 text-sm text-[#7A6C5D]">Chargement…</p>
         ) : (
           <div className="mt-4 space-y-4">
             <div className="grid gap-2 sm:grid-cols-3">
@@ -233,8 +233,8 @@ export default function ParametresPage() {
                     aria-pressed={isActive}
                     className={`rounded-lg border px-4 py-3 text-start text-sm font-medium transition-colors ${
                       isActive
-                        ? "border-indigo-600 bg-indigo-50 text-indigo-900"
-                        : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+                        ? "border-[#E07A5F] bg-[#FBF3E7] text-[#5C3220]"
+                        : "border-[#E4D8C8] bg-white text-[#4A3F35] hover:bg-[#FDF6EC]"
                     }`}
                   >
                     {getDeviseLabel(devise)}
@@ -255,20 +255,20 @@ export default function ParametresPage() {
         )}
       </section>
 
-      <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
-        <h2 className="text-lg font-semibold text-slate-900">Fond du menu public</h2>
-        <p className="mt-1 text-sm text-slate-600">
+      <section className="rounded-xl border border-[#EFE3D3] bg-white p-4 shadow-sm sm:p-6">
+        <h2 className="text-lg font-semibold text-[#2B2118]">Fond du menu public</h2>
+        <p className="mt-1 text-sm text-[#7A6C5D]">
           Personnalisez l'arrière-plan que vos clients verront en consultant votre menu.
           Choisissez soit une couleur unie, soit une image — les deux options s'excluent mutuellement.
         </p>
 
         {isLoading ? (
-          <p className="mt-4 text-sm text-slate-600">Chargement…</p>
+          <p className="mt-4 text-sm text-[#7A6C5D]">Chargement…</p>
         ) : (
           <div className="mt-5 space-y-6">
             {/* Couleur unie */}
             <div>
-              <h3 className="text-sm font-semibold text-slate-800">Couleur unie</h3>
+              <h3 className="text-sm font-semibold text-[#3A3025]">Couleur unie</h3>
               <div className="mt-2 flex flex-wrap gap-2">
                 {COULEURS_PREDEFINIES.map((couleur) => (
                   <button
@@ -279,13 +279,13 @@ export default function ParametresPage() {
                     aria-pressed={selectedCouleur === couleur.value}
                     className={`h-10 w-10 rounded-full border-2 transition-transform ${
                       selectedCouleur === couleur.value
-                        ? "scale-110 border-indigo-600"
-                        : "border-slate-200"
+                        ? "scale-110 border-[#E07A5F]"
+                        : "border-[#EFE3D3]"
                     }`}
                     style={{ backgroundColor: couleur.value }}
                   />
                 ))}
-                <label className="flex h-10 items-center gap-2 rounded-full border border-slate-300 bg-white px-3 text-xs font-medium text-slate-600">
+                <label className="flex h-10 items-center gap-2 rounded-full border border-[#E4D8C8] bg-white px-3 text-xs font-medium text-[#7A6C5D]">
                   Personnalisée
                   <input
                     type="color"
@@ -295,7 +295,7 @@ export default function ParametresPage() {
                   />
                 </label>
               </div>
-              <p className="mt-2 text-xs text-slate-500">
+              <p className="mt-2 text-xs text-[#9C8C7A]">
                 Préférez une couleur foncée pour garder un bon contraste avec le texte du menu.
               </p>
               <div className="mt-3">
@@ -310,16 +310,16 @@ export default function ParametresPage() {
               </div>
             </div>
 
-            <div className="border-t border-slate-200 pt-5">
-              <h3 className="text-sm font-semibold text-slate-800">Image de fond</h3>
-              <p className="mt-1 text-xs text-slate-500">JPEG, PNG ou WebP, 5 Mo maximum.</p>
+            <div className="border-t border-[#EFE3D3] pt-5">
+              <h3 className="text-sm font-semibold text-[#3A3025]">Image de fond</h3>
+              <p className="mt-1 text-xs text-[#9C8C7A]">JPEG, PNG ou WebP, 5 Mo maximum.</p>
 
               {hasImageFond && restaurant?.imageFondUrl ? (
                 <div className="mt-3 flex items-start gap-3">
                   <img
                     src={restaurant.imageFondUrl}
                     alt="Aperçu de l'image de fond actuelle"
-                    className="h-20 w-32 rounded-lg border border-slate-200 object-cover"
+                    className="h-20 w-32 rounded-lg border border-[#EFE3D3] object-cover"
                   />
                   <Button
                     type="button"
@@ -344,10 +344,10 @@ export default function ParametresPage() {
                       void handleUploadImage(file);
                     }
                   }}
-                  className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 file:me-3 file:rounded-md file:border-0 file:bg-indigo-50 file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-indigo-700 hover:file:bg-indigo-100 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="block w-full rounded-lg border border-[#E4D8C8] bg-white px-3 py-2 text-sm text-[#4A3F35] file:me-3 file:rounded-md file:border-0 file:bg-[#FBF3E7] file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-[#C96A4F] hover:file:bg-[#F5E6D3] disabled:cursor-not-allowed disabled:opacity-60"
                 />
                 {isUploadingImage ? (
-                  <p className="mt-2 text-sm text-slate-600" role="status">
+                  <p className="mt-2 text-sm text-[#7A6C5D]" role="status">
                     Envoi de l'image…
                   </p>
                 ) : null}

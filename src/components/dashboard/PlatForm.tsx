@@ -181,7 +181,7 @@ export default function PlatForm({
       {uploadError ? <ErrorMessage message={uploadError} /> : null}
 
       <div>
-        <label htmlFor="plat-category" className="mb-1.5 block text-sm font-medium text-slate-700">
+        <label htmlFor="plat-category" className="mb-1.5 block text-sm font-medium text-[#4A3F35]">
           Catégorie
         </label>
         <select
@@ -189,7 +189,7 @@ export default function PlatForm({
           value={form.categoryId}
           onChange={(event) => setForm((current) => ({ ...current, categoryId: event.target.value }))}
           disabled={isSubmitting || categories.length === 0}
-          className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-900 shadow-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 disabled:cursor-not-allowed disabled:opacity-60"
+          className="block w-full rounded-lg border border-[#E4D8C8] bg-white px-3 py-2.5 text-[#2B2118] shadow-sm outline-none transition focus:border-[#E07A5F] focus:ring-2 focus:ring-[#F0DAC8] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {categories.length === 0 ? <option value="">Aucune catégorie disponible</option> : null}
           {categories.map((category) => (
@@ -217,7 +217,7 @@ export default function PlatForm({
       />
 
       <div>
-        <label htmlFor="plat-description" className="mb-1.5 block text-sm font-medium text-slate-700">
+        <label htmlFor="plat-description" className="mb-1.5 block text-sm font-medium text-[#4A3F35]">
           Description (optionnelle)
         </label>
         <textarea
@@ -226,12 +226,12 @@ export default function PlatForm({
           onChange={(event) => setForm((current) => ({ ...current, descriptionFr: event.target.value }))}
           rows={4}
           placeholder="Décrivez brièvement le plat"
-          className="block w-full resize-y rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+          className="block w-full resize-y rounded-lg border border-[#E4D8C8] bg-white px-3 py-2.5 text-[#2B2118] shadow-sm outline-none transition placeholder:text-[#B3A392] focus:border-[#E07A5F] focus:ring-2 focus:ring-[#F0DAC8]"
         />
       </div>
 
       <div>
-        <label htmlFor="plat-photo" className="mb-1.5 block text-sm font-medium text-slate-700">
+        <label htmlFor="plat-photo" className="mb-1.5 block text-sm font-medium text-[#4A3F35]">
           Photo du plat (optionnelle)
         </label>
         <input
@@ -241,14 +241,14 @@ export default function PlatForm({
           accept="image/jpeg,image/png,image/webp"
           onChange={(event) => void handlePhotoChange(event)}
           disabled={isSubmitting || isUploading}
-          className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 file:me-3 file:rounded-md file:border-0 file:bg-indigo-50 file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-indigo-700 hover:file:bg-indigo-100 disabled:cursor-not-allowed disabled:opacity-60"
+          className="block w-full rounded-lg border border-[#E4D8C8] bg-white px-3 py-2 text-sm text-[#4A3F35] file:me-3 file:rounded-md file:border-0 file:bg-[#FBF3E7] file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-[#C96A4F] hover:file:bg-[#F5E6D3] disabled:cursor-not-allowed disabled:opacity-60"
         />
         {isUploading ? (
-          <p className="mt-2 text-sm text-slate-600" role="status">
+          <p className="mt-2 text-sm text-[#7A6C5D]" role="status">
             Envoi de la photo…
           </p>
         ) : null}
-        <p className="mt-1.5 text-xs text-slate-500">JPEG, PNG ou WebP, 5 Mo maximum.</p>
+        <p className="mt-1.5 text-xs text-[#9C8C7A]">JPEG, PNG ou WebP, 5 Mo maximum.</p>
 
         {form.photoUrl ? (
           <div className="mt-3 flex items-start gap-3">
@@ -256,7 +256,7 @@ export default function PlatForm({
             <img
               src={form.photoUrl}
               alt="Aperçu de la photo du plat"
-              className="h-24 w-24 rounded-lg border border-slate-200 object-cover"
+              className="h-24 w-24 rounded-lg border border-[#EFE3D3] object-cover"
             />
             <Button
               type="button"
@@ -270,14 +270,14 @@ export default function PlatForm({
         ) : null}
       </div>
 
-      <label className="flex items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-700">
+      <label className="flex items-center gap-3 rounded-lg border border-[#EFE3D3] bg-[#FDF6EC] px-3 py-2.5 text-sm font-medium text-[#4A3F35]">
         <input
           type="checkbox"
           checked={form.disponible}
           onChange={(event) =>
             setForm((current) => ({ ...current, disponible: event.target.checked }))
           }
-          className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+          className="h-4 w-4 rounded border-[#E4D8C8] text-[#E07A5F] focus:ring-[#E07A5F]"
         />
         Disponible à la commande
       </label>
