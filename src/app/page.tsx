@@ -91,7 +91,16 @@ export default function HomePage() {
         </section>
 
         <footer className="mx-auto w-full max-w-5xl px-4 pb-8 text-center text-xs text-[#9C8C7A] sm:px-6">
-          © {new Date().getFullYear()} Menu QR — Menu digital pour restaurateurs
+          <p>© {new Date().getFullYear()} Menu QR — Menu digital pour restaurateurs</p>
+          <p className="mt-2 flex items-center justify-center gap-3">
+            <Link href="/mentions-legales" className="hover:text-[#E07A5F] hover:underline">
+              Mentions légales
+            </Link>
+            <span aria-hidden="true">·</span>
+            <Link href="/confidentialite" className="hover:text-[#E07A5F] hover:underline">
+              Confidentialité
+            </Link>
+          </p>
         </footer>
       </div>
     </main>
