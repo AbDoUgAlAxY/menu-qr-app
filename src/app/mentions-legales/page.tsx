@@ -23,11 +23,11 @@ export default function MentionsLegalesPage() {
             <h2 className="text-base font-semibold text-[#2B2118]">1. Éditeur du site</h2>
             <p className="mt-2">
               Ce site est édité par{" "}
-              <strong className="text-[#2B2118]">[Ton nom ou nom de l'entreprise]</strong>.
+              <strong className="text-[#2B2118]">Galaxy co</strong>.
               <br />
-              Contact : <strong className="text-[#2B2118]">[ton-email@exemple.com]</strong>
+              Contact : <strong className="text-[#2B2118]">www.abdougalaxie14@gmail.com</strong>
               <br />
-              Statut : <strong className="text-[#2B2118]">[Particulier / Auto-entrepreneur / Entreprise]</strong>
+              Statut : <strong className="text-[#2B2118]">Particulier</strong>
             </p>
           </section>
 
